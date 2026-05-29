@@ -1,0 +1,85 @@
+custom_rules.yaml (from me):
+
+rules:
+  - id: unsafe-subprocess-call
+    pattern: |
+      subprocess.call("ping " + $INPUT, shell=True)
+    message: "Опасный вызов subprocess с shell=True и подстановкой переменных"
+    severity: WARNING
+    languages:
+      - python
+
+  - id: pickle-deserialization
+    pattern: |
+      pickle.loads(...)
+    message: "Небезопасная десериализация с помощью pickle"
+    severity: ERROR
+    languages:
+      - python
+
+  - id: hardcoded-github-token
+    pattern: |
+      $VAR = "ghp_..."
+    message: "Обнаружен предположительно жёстко заданный GitHub токен"
+    severity: ERROR
+    languages:
+      - python
+
+  - id: fixme-todo-password
+    pattern-regex: '(FIXME|TODO).*password'
+    message: "Обнаружен комментарий TODO/FIXME, связанный с паролем"
+    severity: WARNING
+    languages:
+      - python
+
+
+output:
+
+┌──── ○○○ ────┐
+│ Semgrep CLI │
+└─────────────┘
+
+Scanning 1 file (only git-tracked) with 4 Code rules:
+            
+  CODE RULES
+  Scanning 1 file with 4 python rules.
+                    
+  SUPPLY CHAIN RULES
+                  
+  No rules to run.
+                  
+          
+  PROGRESS
+   
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:00                                                                                                                        
+                   
+                   
+┌─────────────────┐
+│ 2 Code Findings │
+└─────────────────┘
+                                    
+    vulnerable_app.py
+    ❯❱ unsafe-subprocess-call
+          ❰❰ Blocking ❱❱
+          Опасный вызов subprocess с shell=True и подстановкой переменных
+                                                                         
+           23┆ subprocess.call("ping " + user_input, shell=True)
+   
+   ❯❯❱ pickle-deserialization
+          ❰❰ Blocking ❱❱
+          Небезопасная десериализация с помощью pickle
+                                                      
+           35┆ obj = pickle.loads(data.encode())
+
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 2 (2 blocking)
+ • Rules run: 4
+ • Targets scanned: 1
+ • Parsed lines: ~100.0%
+ • No ignore information available
+Ran 4 rules on 1 file: 2 findings.

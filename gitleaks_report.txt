@@ -1,0 +1,50 @@
+sh-5.3$ ./gitleaks detect --source=. --verbose --no-git --report-format json --report-path gitleaks_report.json
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+Finding:     API_TOKEN = "ghp_a1b2c3d4e5f6g7h8i9j0k""
+Secret:      ghp_a1b2c3d4e5f6g7h8i9j0k
+RuleID:      generic-api-key
+Entropy:     4.483856
+File:        vulnerable_app.py
+Line:        11
+Fingerprint: vulnerable_app.py:generic-api-key:11
+
+Finding:     ...ng:     aws_secret="AKIAIMNOJVGFDXXXE4OA"
+Secret:      AKIAIMNOJVGFDXXXE4OA
+RuleID:      aws-access-token
+Entropy:     3.646439
+File:        README.md
+Line:        219
+Fingerprint: README.md:aws-access-token:219
+
+Finding:     Secret       AKIAIMNOJVGFDXXXE4OAA
+Secret:      AKIAIMNOJVGFDXXXE4OA
+RuleID:      aws-access-token
+Entropy:     3.646439
+File:        README.md
+Line:        221
+Fingerprint: README.md:aws-access-token:221
+
+Finding:     ...     "aws_secret= \"AKIAIMNOJVGFDXXXE4OA\"":          true,
+Secret:      AKIAIMNOJVGFDXXXE4OA
+RuleID:      aws-access-token
+Entropy:     3.646439
+File:        README.md
+Line:        257
+Fingerprint: README.md:aws-access-token:257
+
+Finding:     ...inding:     "export BUNDLE_ENTERPRISE__CONTRIBSYS__COM=cafebabe:deadbeef",
+Secret:      cafebabe:deadbeef
+RuleID:      sidekiq-secret
+Entropy:     2.609850
+File:        README.md
+Line:        42
+Fingerprint: README.md:sidekiq-secret:42
+
+5:38PM INF scan completed in 21ms
+5:38PM WRN leaks found: 5

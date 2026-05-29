@@ -1,0 +1,86 @@
+custom_rules.yaml (from metodichka):
+
+rules:
+- id: hardcoded-secrets
+  pattern: |
+    = "ghp_..."
+  message: "Обнаружен предположительно жёстко заданный GitHub токен"
+  severity: ERROR
+  languages:
+  - python
+- id: unsafe-subprocess-call
+  pattern: |
+    subprocess.call(..., $CMD ..., shell=True)
+  message: "Опасный вызов subprocess с shell=True и подстановкой переменных"
+  severity: WARNING
+  languages:
+  - python
+- id: pickle-deserialization
+  pattern: |
+    pickle.loads(...)
+  message: "Небезопасная десериализация с помощью pickle"
+  severity: ERROR
+  languages:
+  - python
+
+
+output:
+
+
+┌──── ○○○ ────┐
+│ Semgrep CLI │
+└─────────────┘
+
+⠋ Loading rules...semgrep-core rule validation failed (PatternParseError)
+Scanning 1 file (only git-tracked) with 3 Code rules:
+            
+  CODE RULES
+  Scanning 1 file with 3 python rules.
+                    
+  SUPPLY CHAIN RULES
+                  
+  No rules to run.
+                  
+          
+  PROGRESS
+   
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:00                                                                                                                        
+[ERROR] Rule parse error in rule hardcoded-secrets:
+ Invalid pattern for Python: Stdlib.Parsing.Parse_error
+----- pattern -----
+= "ghp_..."
+
+----- end pattern -----
+
+[ERROR] Rule parse error in rule unsafe-subprocess-call:
+ Invalid pattern for Python: Stdlib.Parsing.Parse_error
+----- pattern -----
+subprocess.call(..., $CMD ..., shell=True)
+
+----- end pattern -----
+
+                  
+                  
+┌────────────────┐
+│ 1 Code Finding │
+└────────────────┘
+                                    
+    vulnerable_app.py
+   ❯❯❱ pickle-deserialization
+          ❰❰ Blocking ❱❱
+          Небезопасная десериализация с помощью pickle
+                                                      
+           35┆ obj = pickle.loads(data.encode())
+
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 1 (1 blocking)
+ • Rules run: 3
+ • Targets scanned: 1
+ • Parsed lines: ~100.0%
+ • No ignore information available
+Ran 3 rules on 1 file: 1 finding.

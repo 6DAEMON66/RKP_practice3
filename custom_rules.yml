@@ -1,0 +1,31 @@
+rules:
+  - id: unsafe-subprocess-call
+    pattern: |
+      subprocess.call("ping " + $INPUT, shell=True)
+    message: "Опасный вызов subprocess с shell=True и подстановкой переменных"
+    severity: WARNING
+    languages:
+      - python
+
+  - id: pickle-deserialization
+    pattern: |
+      pickle.loads(...)
+    message: "Небезопасная десериализация с помощью pickle"
+    severity: ERROR
+    languages:
+      - python
+
+  - id: hardcoded-github-token
+    pattern: |
+      $VAR = "ghp_..."
+    message: "Обнаружен предположительно жёстко заданный GitHub токен"
+    severity: ERROR
+    languages:
+      - python
+
+  - id: fixme-todo-password
+    pattern-regex: '(FIXME|TODO).*password'
+    message: "Обнаружен комментарий TODO/FIXME, связанный с паролем"
+    severity: WARNING
+    languages:
+      - python

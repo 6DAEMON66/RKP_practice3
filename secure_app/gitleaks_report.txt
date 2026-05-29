@@ -1,0 +1,10 @@
+sh-5.3$ ../gitleaks detect --source=. --verbose --report-format json --report-path gitleaks_report.json --no-git
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+6:08PM INF scan completed in 12.2ms
+6:08PM INF no leaks found
